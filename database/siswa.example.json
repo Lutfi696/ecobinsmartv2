@@ -1,0 +1,11 @@
+[
+  {
+    "nis": "000000000",
+    "nama": "CONTOH NAMA SISWA",
+    "kelas": "X PPLG-3",
+    "gender": "L",
+    "role": "siswa",
+    "status": "aktif",
+    "legacy_roster_name": "Nama Lama di Roster (opsional)"
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "name": "ECOBINSMART",
+  "short_name": "ECOBINSMART",
+  "description": "Smart Classroom Waste Management System",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#123c32",
+  "theme_color": "#123c32",
+  "icons": []
+}

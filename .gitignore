@@ -1,0 +1,14 @@
+# Local secrets and machine-specific configuration
+.env
+.env.*
+!.env.example
+data/supabase-config.js
+firmware/secrets.h
+
+# Private student roster contains personal information; keep local only.
+database/siswa.json
+
+# Local build/cache files
+node_modules/
+.DS_Store
+Thumbs.db

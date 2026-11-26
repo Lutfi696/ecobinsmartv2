@@ -1,0 +1,106 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "tong": {
+      ".read": true,
+      ".write": "auth != null",
+      ".validate": "newData.hasChildren(['cm', 'persen', 'penuh', 'ts'])",
+      "cm": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 400" },
+      "persen": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100" },
+      "penuh": { ".validate": "newData.isBoolean()" },
+      "ts": { ".validate": "newData.isNumber()" },
+      "rssi": { ".validate": "newData.isNumber()" },
+      "uptime": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+      "$other": { ".validate": false }
+    },
+    "device": {
+      "status": {
+        ".read": true,
+        ".write": "auth != null",
+        ".validate": "newData.hasChildren(['ts'])",
+        "ts": { ".validate": "newData.isNumber()" },
+        "buzzer": { ".validate": "newData.isString() && newData.val().length <= 20" },
+        "$other": { ".validate": false }
+      },
+      "config": {
+        ".read": "auth != null",
+        ".write": "root.child('users').child(auth.uid).child('role').val() == 'pj' && root.child('users').child(auth.uid).child('status').val() == 'active'",
+        "distanceEmpty": { ".validate": "newData.isNumber() && newData.val() >= 2 && newData.val() <= 400" },
+        "distanceFull": { ".validate": "newData.isNumber() && newData.val() >= 2 && newData.val() <= 400" },
+        "$other": { ".validate": false }
+      },
+      "commands": {
+        ".read": "auth != null",
+        ".write": "root.child('users').child(auth.uid).child('role').val() == 'pj' && root.child('users').child(auth.uid).child('status').val() == 'active'",
+        "mute": { ".validate": "newData.isBoolean()" },
+        "testBuzzer": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+        "pattern": { ".validate": "newData.isString() && newData.val().length <= 20" },
+        "$other": { ".validate": false }
+      }
+    },
+    "users": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('role').val() == 'pj')",
+        ".write": "auth != null && ((auth.uid == $uid && !data.exists()) || (root.child('users').child(auth.uid).child('role').val() == 'pj' && root.child('users').child(auth.uid).child('status').val() == 'active'))",
+        ".validate": "newData.hasChildren(['email', 'name', 'role', 'status']) && ((!data.exists() && newData.child('role').val() == 'siswa' && newData.child('status').val() == 'pending') || (data.exists() && (newData.child('role').val() == 'siswa' || newData.child('role').val() == 'viewer') && (newData.child('status').val() == 'pending' || newData.child('status').val() == 'active' || newData.child('status').val() == 'disabled')))",
+        "email": { ".validate": "newData.isString() && newData.val().length <= 160" },
+        "name": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 80" },
+        "role": { ".validate": "newData.val() == 'siswa' || newData.val() == 'viewer'" },
+        "status": { ".validate": "newData.val() == 'pending' || newData.val() == 'active' || newData.val() == 'disabled'" },
+        "$other": { ".validate": false }
+      }
+    },
+    "class": {
+      "X_PPLG_3": {
+        "schedule": {
+          ".read": "auth != null",
+          ".write": "root.child('users').child(auth.uid).child('role').val() == 'pj' && root.child('users').child(auth.uid).child('status').val() == 'active'"
+        }
+      }
+    },
+    "piket": {
+      "dates": {
+        "$date": {
+          ".read": "auth != null",
+          "tasks": {
+            "$taskId": {
+              ".write": "auth != null",
+              ".validate": "newData.hasChildren(['status'])",
+              "status": { ".validate": "newData.isString() && newData.val().length <= 30" },
+              "$other": { ".validate": false }
+            }
+          }
+        }
+      }
+    },
+    "notifications": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": "auth != null && auth.uid == $uid"
+      }
+    },
+    "audit": {
+      ".read": "root.child('users').child(auth.uid).child('role').val() == 'pj' && root.child('users').child(auth.uid).child('status').val() == 'active'",
+      "$id": {
+        ".write": "auth != null",
+        ".validate": "!data.exists() && newData.hasChildren(['action', 'uid', 'ts'])",
+        "action": { ".validate": "newData.isString() && newData.val().length <= 80" },
+        "uid": { ".validate": "newData.val() == auth.uid" },
+        "ts": { ".validate": "newData.isNumber()" },
+        "$other": { ".validate": false }
+      }
+    },
+    "history": {
+      ".read": "true",
+      ".write": "auth != null",
+      "$id": {
+        ".validate": "newData.hasChildren(['ts', 'cm', 'persen'])",
+        "ts": { ".validate": "newData.isNumber()" },
+        "cm": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 400" },
+        "persen": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100" },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}

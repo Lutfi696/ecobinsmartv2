@@ -1,0 +1,2 @@
+GSAP 3.15.1 is distributed under GreenSock's standard "no charge" license.
+Review the applicable terms at https://gsap.com/standard-license.

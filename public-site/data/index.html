@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0E1513">
+  <meta name="description" content="ECOBINSMART — Smart Classroom Waste Management System">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>ECOBINSMART | Smart Classroom Waste Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="bg3d" aria-hidden="true"></canvas>
+  <div class="auth-layer" id="auth-layer" hidden>
+    <section class="auth-card" aria-labelledby="auth-title">
+      <div class="auth-brand"><span class="brand-icon">E</span><div><strong>ECOBINSMART</strong><small>SMART CLASSROOM ECOSYSTEM</small></div></div>
+      <div id="auth-login-view">
+        <h1 id="auth-title">Masuk ECOBINSMART</h1>
+        <p>Gunakan NIS dan password yang diberikan admin kelas.</p>
+        <form id="auth-login-form" autocomplete="on">
+          <label for="auth-email">NIS (Nomor Induk Siswa)</label>
+          <input id="auth-email" type="text" inputmode="numeric" pattern="[0-9]{6,20}" maxlength="20" placeholder="Masukkan NIS" autocomplete="username" required>
+          <label for="auth-password">Password</label>
+          <input id="auth-password" type="password" autocomplete="current-password" minlength="8" required>
+          <button class="button button-primary" type="submit" id="auth-submit">Masuk</button>
+        </form>
+        <button class="text-button auth-reset" id="auth-reset-password" type="button">Lupa password? Hubungi admin</button>
+        <p class="auth-switch">Akun siswa dibuat dan dikelola oleh admin. Nama akun mengikuti data kelas.</p>
+        <button class="button button-outline auth-guest-button" type="button" data-enter-demo>Jelajahi demo publik (read-only)</button>
+        <p class="auth-error" id="auth-error" role="alert" hidden></p>
+      </div>
+      <div id="auth-signup-view" hidden>
+        <h1 id="auth-signup-title">Buat akun ECOBINSMART</h1>
+        <p>Akun baru akan menunggu persetujuan admin sebelum dapat mengakses data kelas.</p>
+        <form id="auth-signup-form" autocomplete="on">
+          <label for="auth-signup-name">Nama</label>
+          <input id="auth-signup-name" type="text" autocomplete="name" maxlength="80" required>
+          <label for="auth-signup-email">Email</label>
+          <input id="auth-signup-email" type="email" autocomplete="email" required>
+          <label for="auth-signup-password">Password</label>
+          <input id="auth-signup-password" type="password" autocomplete="new-password" minlength="8" required>
+          <label for="auth-signup-confirm">Ulangi password</label>
+          <input id="auth-signup-confirm" type="password" autocomplete="new-password" minlength="8" required>
+          <button class="button button-primary" type="submit" id="auth-signup-submit">Buat akun</button>
+        </form>
+        <button class="text-button auth-reset" id="auth-back-to-login" type="button">Sudah punya akun? Masuk</button>
+        <button class="button button-outline auth-guest-button" type="button" data-enter-demo>Jelajahi demo publik (read-only)</button>
+        <p class="auth-error" id="auth-signup-error" role="alert" hidden></p>
+      </div>
+      <div id="auth-signup-success" hidden>
+        <h1 id="auth-signup-success-title">Pendaftaran diterima</h1>
+        <p id="auth-signup-success-copy"></p>
+        <button class="button button-primary auth-success-button" id="auth-signup-done" type="button">Kembali ke halaman masuk</button>
+      </div>
+      <div id="auth-password-change-view" hidden>
+        <h1 id="auth-password-change-title">Ganti password awal</h1>
+        <p id="auth-password-change-copy">Demi keamanan, ganti password awal sebelum menggunakan ECOBINSMART.</p>
+        <form id="auth-password-change-form" autocomplete="off">
+          <label for="auth-new-password">Password baru</label>
+          <input id="auth-new-password" type="password" autocomplete="new-password" minlength="10" required>
+          <label for="auth-confirm-new-password">Ulangi password baru</label>
+          <input id="auth-confirm-new-password" type="password" autocomplete="new-password" minlength="10" required>
+          <button class="button button-primary" type="submit" id="auth-password-change-submit">Simpan password baru</button>
+        </form>
+        <p class="auth-error" id="auth-password-change-error" role="alert" hidden></p>
+        <button class="text-button auth-reset" id="auth-password-change-logout" type="button">Keluar</button>
+      </div>
+      <div id="auth-status-view" hidden>
+        <h1 id="auth-status-title">Menunggu persetujuan admin</h1>
+        <p id="auth-status-copy">Akun baru belum dapat mengakses data kelas sampai admin mengaktifkan dan memasangkan nama roster.</p>
+        <button class="button button-outline" id="auth-logout" type="button">Keluar</button>
+        <button class="button button-primary auth-guest-button" type="button" data-enter-demo>Jelajahi sebagai juri / pengunjung</button>
+      </div>
+    </section>
+  </div>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#dashboard" aria-label="ECOBINSMART dashboard">
+      <span class="brand-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 3.4C13.8 3.7 8.6 6.1 6.7 10.1c-1.6 3.3-.1 6.3 2.8 7.3 2.8-4.8 6.6-7.9 10.4-9.5-3 2.4-5.3 5.2-7.1 8.6 4.7.7 8-2.6 8.1-7.4.1-2.1 0-4-.2-5.7ZM7.9 19.5c-1.6-1.8-2-4.1-.9-6.1L3 15.2c-.8.3-1.1 1.3-.5 2l2.4 2.8c.8.9 2.2.7 3-.5Z"/></svg></span>
+      <span><strong>ECOBINSMART</strong><small>SMART CLASSROOM SYSTEM</small></span>
+    </a>
+    <div class="device-mini"><span class="connection-dot" id="sidebar-dot"></span><span><b id="sidebar-device">Mencari perangkat</b><small id="sidebar-ip">ESP32-C3 · Local AP</small></span></div>
+    <nav class="navigation" aria-label="Navigasi">
+      <button class="nav-link active" data-page="dashboard"><span>⌂</span> Beranda</button>
+      <button class="nav-link" data-page="analytics"><span>⌁</span> Smart Trash Monitor</button>
+      <button class="nav-link" data-page="piket"><span>☑</span> E-Piket</button>
+      <button class="nav-link" data-page="education"><span>✳</span> Informasi</button>
+      <button class="nav-link" data-page="notifications"><span>♧</span> Notifikasi <i id="notification-badge"></i></button>
+      <button class="nav-link" data-page="settings"><span>⚙</span> Pengaturan</button>
+    </nav>
+    <div class="sidebar-bottom"><span class="offline-symbol">⌁</span><p><b>Local-first by design</b><small>Data tetap di jaringan kelas</small></p><button class="button button-outline sidebar-logout" id="sidebar-logout" type="button" hidden>Keluar</button></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left"><button class="icon-button mobile-menu" id="menu-button" aria-label="Buka navigasi">☰</button><a class="mobile-brand" href="#dashboard" aria-label="ECOBINSMART dashboard"><span aria-hidden="true">E</span><strong>ECOBINSMART</strong></a><div class="page-heading"><div class="kicker" id="page-kicker">SMART CLASSROOM WASTE MANAGEMENT</div><h1 id="page-title">Dashboard</h1></div></div>
+      <div class="topbar-right">
+        <div class="top-device"><span class="connection-dot" id="top-dot"></span><span id="top-device-label">DISCONNECTED</span></div>
+        <button class="button button-icon" id="theme-toggle" aria-label="Ganti tema" title="Ganti tema">◐</button>
+        <button class="button button-outline account-logout" id="account-logout" type="button" hidden>Keluar</button>
+        <button class="button button-outline" id="demo-toggle">Aktifkan Demo</button>
+        <button class="button button-icon notification-shortcut" id="notification-shortcut" aria-label="Notifikasi">♧</button>
+      </div>
+    </header>
+    <div class="loading-skeleton" id="loading-skeleton" aria-label="Memuat koneksi perangkat"><i></i><i></i><i></i></div>
+    <div class="offline-alert" id="offline-alert"><span>!</span><div><b>ESP32 tidak terhubung</b><small id="offline-alert-copy">Data sensor Firebase tidak tersedia. Live mode menampilkan SENSOR OFFLINE.</small></div><button class="text-button" id="retry-connection">Coba lagi</button></div>
+    <div id="demo-banner" class="demo-banner" hidden><span>DEMO MODE</span> Nilai simulasi terpisah dari sensor dan tidak dikirim ke ESP32.</div>
+    <div id="guest-banner" class="guest-banner" hidden><span id="guest-banner-label">MODE JURI · READ-ONLY</span> <span id="guest-banner-copy">Data contoh berlabel DEMO. Pembacaan sensor tetap asli bila perangkat online; tidak ada perubahan yang disimpan.</span> <button class="text-button" id="exit-guest-demo" type="button">Keluar demo</button></div>
+    <div class="content">
+      <section class="view active" id="view-dashboard"></section>
+      <section class="view" id="view-analytics"></section>
+      <section class="view" id="view-piket"></section>
+      <section class="view" id="view-education"></section>
+      <section class="view" id="view-notifications"></section>
+      <section class="view" id="view-settings"></section>
+    </div>
+    <footer class="app-footer"><span>ECOBINSMART <i>·</i> Smart Monitoring, Cleaner Classroom.</span><span>Estimasi ketinggian sampah, bukan berat / volume aktual.</span></footer>
+  </main>
+  <nav class="bottom-nav" aria-label="Navigasi bawah">
+    <button class="active" data-page="dashboard"><span>◫</span>Home</button><button data-page="analytics"><span>⌁</span>Analitik</button><button data-page="piket"><span>☑</span>Piket</button><button data-page="settings"><span>⚙</span>Setelan</button>
+  </nav>
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  <div class="modal-layer" id="modal-layer" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-heading"><div class="modal-mark">?</div><h2 id="modal-heading">Konfirmasi</h2><p id="modal-copy"></p><div class="modal-buttons"><button class="button button-outline" id="modal-cancel">Batal</button><button class="button button-primary" id="modal-ok">Lanjutkan</button></div></div></div>
+  <script src="../assets/vendor/supabase-js.umd.2.57.4.js"></script>
+  <script src="../assets/vendor/qrcode-generator-2.0.4.js"></script>
+  <script src="../assets/vendor/qr-scanner-1.4.2.umd.min.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="supabase-auth.js"></script>
+  <script src="supabase-piket.js"></script>
+  <script src="app.js"></script>
+  <script src="../assets/vendor/ecobinsmart-motion.js"></script>
+  <script src="firebase.js"></script>
+  <script src="three-bg.js"></script>
+</body>
+</html>
